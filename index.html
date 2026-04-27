@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vũ Trụ Của Anh ❤️</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .bg-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('meme-tinh-yeu-64.jpg');
+            background-size: contain; 
+            background-repeat: no-repeat;
+            background-position: center;
+            z-index: 1;
+            /* Hiệu ứng ảnh nền chuyển động nhịp đập */
+            animation: heartbeat 4s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: 2;
+        }
+
+        canvas {
+            position: absolute;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        #message-container {
+            position: relative;
+            z-index: 10;
+            max-width: 85%;
+            max-height: 80vh;
+            padding: 20px;
+            text-align: left;
+            overflow-y: auto;
+        }
+
+        .content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #ffe0e6;
+            white-space: pre-wrap;
+            border-left: 4px solid #ff0040;
+            padding-left: 15px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        #start-cover {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 999;
+            background: rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .heart-hint {
+            color: #ff0040;
+            font-weight: bold;
+            font-size: 1.4rem;
+            text-align: center;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="Xao Xuyến (ThahTrung Remix).mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="start-cover">
+        <div class="heart-hint">CHẠM VÀO ĐÂY ĐỂ BẮT ĐẦU ❤️</div>
+    </div>
+
+    <div class="bg-image"></div>
+    <div class="overlay"></div>
+    <canvas id="stars"></canvas>
+
+    <div id="message-container">
+        <div class="content" id="typewriter"></div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const startCover = document.getElementById('start-cover');
+        const textContainer = document.getElementById('typewriter');
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+
+        const textData = `--- GỬI EM, TÂM Ý CỦA ANH ---
+
+✨ "Anh cảm giác rằng anh thích em từ cái nhìn đầu tiên rồi á...bởi vì khi nhìn em và được trò chuyện với em, anh cảm thấy mình rất là thoải mãi và cảm giác rất là vui vẻ. Anh cảm thấy rằng em là người được ông trời ban xuống để ở bên cạnh anh đấy. Được gặp em anh cảm thấy như mình đã tìm được một nửa còn lại của cuộc đời mình rồi vậy đó. Và anh muốn ở bên em trọn đời này cùng em sẻ chia mọi thứ, được chăm sóc em, ở bên em khi em cần nhất.
+Nhưng anh nói cái này không phải tỏ tình em ngay đâu, như thế thì vội vàng với thiệt thòi cho em quá. Anh chỉ muốn em biết được tâm ý của anh thôi. Anh muốn nghiêm túc tìm hiểu em. Nếu em không từ chối anh thì cho phép anh được tìm hiểu em nhé và anh sẽ không từ bỏ em khi em nói anh bỏ cuộc đâu nhé! Tuy cảm giác rất nhanh nhưng anh chắc chắc với những lời anh nói với em là thật lòng và chân thành nhất rồi. Anh sợ nếu như im lặng quá lâu thì sẽ chẳng còn cơ hội nào để nói điều này. Anh không muốn phải hối tiếc vì sự chủ quan và nhát gan của mình nữa. Nên em cho anh cơ hội để được cùng em đồng hành nhé! Anh sẽ tiếp tục gõ cửa cho đến khi nào em mở cửa trái tim em ra để anh gặp em và được ở bên em."
+
+--- VÀI TÂM SỰ MỎNG CỦA ANH ---
+
+✨ "Nếu có bản đồ thế giới, chắc chắn em là điểm đến duy nhất của anh."
+✨ "Anh không giỏi toán, nhưng anh sẽ tiếp tục học tính em!"
+✨ "Đôi mắt em còn đẹp hơn cả những vì sao ngoài kia cộng lại."
+
+• "Trà sữa thì để uống, còn em thì để yêu."
+• "Dạo này anh thấy người hơi yếu. Chắc là do thiếu sự quan tâm từ em."
+• "Anh không muốn làm người tốt, anh chỉ muốn làm người yêu em."
+• "Người ta nói nụ cười của em có thể làm tan chảy băng giá, và anh là người đầu tiên bị tan chảy đây."
+• "Trái tim anh đã bị 'hack' vĩnh viễn bởi sự đáng yêu của em! ❤️"
+
+--- LỜI HỨA TỪ TRÁI TIM ---
+
+• Anh sẽ luôn lắng nghe em, ngay cả khi em im lặng.
+• Việc của em là cứ rực rỡ như hoa, việc tưới nước cứ để anh thầu!`;
+
+        let particles = [];
+        let floatingHearts = [];
+        let fireworks = [];
+
+        startCover.addEventListener('click', () => {
+            startCover.style.display = 'none';
+            music.play();
+            setTimeout(typeWriter, 1200); 
+            initGalaxy();
+            initFloatingHearts();
+            animate();
+        });
+
+        // Hiệu ứng pháo hoa tim khi click
+        window.addEventListener('click', (e) => {
+            if(startCover.style.display === 'none') {
+                createFirework(e.clientX, e.clientY);
+            }
+        });
+
+        function typeWriter() {
+            let i = 0;
+            function typing() {
+                if (i < textData.length) {
+                    textContainer.innerHTML += textData.charAt(i);
+                    i++;
+                    document.getElementById('message-container').scrollTop = document.getElementById('message-container').scrollHeight;
+                    setTimeout(typing, 65); 
+                }
+            }
+            typing();
+        }
+
+        function initGalaxy() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            for(let i = 0; i < 150; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    speed: Math.random() * 0.4 + 0.1,
+                    size: Math.random() * 1.8,
+                    alpha: Math.random()
+                });
+            }
+        }
+
+        function initFloatingHearts() {
+            for (let i = 0; i < 25; i++) {
+                floatingHearts.push(createSingleHeart());
+            }
+        }
+
+        function createSingleHeart() {
+            return {
+                x: Math.random() * canvas.width,
+                y: canvas.height + 20,
+                size: Math.random() * 15 + 10,
+                speed: Math.random() * 1.5 + 0.5,
+                opacity: Math.random() * 0.5 + 0.3,
+                wobble: Math.random() * 2 - 1
+            };
+        }
+
+        function createFirework(x, y) {
+            for (let i = 0; i < 10; i++) {
+                fireworks.push({
+                    x: x, y: y,
+                    sx: Math.cos(i * Math.PI * 2 / 10) * (Math.random() * 4 + 2),
+                    sy: Math.sin(i * Math.PI * 2 / 10) * (Math.random() * 4 + 2),
+                    size: Math.random() * 15 + 10,
+                    life: 100
+                });
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // 1. Sao bay
+            particles.forEach(p => {
+                ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+                p.y -= p.speed;
+                if (p.y < 0) p.y = canvas.height;
+            });
+
+            // 2. Tim bay lơ lửng từ dưới lên
+            floatingHearts.forEach((h, i) => {
+                ctx.globalAlpha = h.opacity;
+                ctx.font = `${h.size}px serif`;
+                ctx.fillText('❤️', h.x, h.y);
+                h.y -= h.speed;
+                h.x += Math.sin(h.y / 30) * h.wobble;
+                if (h.y < -50) floatingHearts[i] = createSingleHeart();
+            });
+
+            // 3. Pháo hoa tim khi nhấn vào màn hình
+            fireworks.forEach((f, i) => {
+                ctx.globalAlpha = f.life / 100;
+                ctx.font = `${f.size}px serif`;
+                ctx.fillText('❤️', f.x, f.y);
+                f.x += f.sx; f.y += f.sy; f.life -= 2;
+                if (f.life <= 0) fireworks.splice(i, 1);
+            });
+
+            ctx.globalAlpha = 1;
+            requestAnimationFrame(animate);
+        }
+    </script>
+</body>
+</html>
